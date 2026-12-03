@@ -1,5 +1,5 @@
 # .github/metadata.yaml
-description: "Swift implementation of ISO/CIE 11664: Colorimetry. The CIE 1931 standard colorimetric observer and CIE tristimulus values."
+description: "Swift implementation of ISO/CIE 11664: Colorimetry. The CIE 1931 standard colorimetric observer, CIE tristimulus values and the CIE 1976 L*a*b* colour space."
 topics:
   - standards
   - iso
