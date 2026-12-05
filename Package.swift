@@ -23,14 +23,14 @@ let package = Package(
             name: "ISO 11664",
             dependencies: [
                 .product(name: "ISO", package: "iso"),
-                .product(name: "ISO 9899 Core", package: "iso-9899"),
+                .product(name: "ISO 9899", package: "iso-9899"),
             ]
         ),
         .testTarget(
             name: "ISO 11664 Tests",
             dependencies: [
                 .target(name: "ISO 11664"),
-                .product(name: "ISO 9899 Core", package: "iso-9899"),
+                .product(name: "ISO 9899", package: "iso-9899"),
             ]
         ),
     ],

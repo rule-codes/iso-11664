@@ -1,4 +1,4 @@
-import ISO_9899_Core
+import ISO_9899
 
 extension ISO.`11664`.Observer {
     /// One lobe of the analytic fit: `weight · exp(−½ t²)` with `t = (λ − mean) / σ`, where σ is `below` for a

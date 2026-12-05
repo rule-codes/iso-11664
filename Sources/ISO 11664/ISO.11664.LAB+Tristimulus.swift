@@ -1,4 +1,4 @@
-import ISO_9899_Core
+import ISO_9899
 
 extension ISO.`11664`.LAB {
     /// The place of tristimulus values relative to a white (ISO/CIE 11664-4): L* = 116 f(Y/Yn) − 16,

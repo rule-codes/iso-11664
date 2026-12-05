@@ -1,4 +1,4 @@
-import ISO_9899_Core
+import ISO_9899
 
 extension ISO.`11664` {
     /// A place in CIE 1976 L*a*b* in polar form (ISO/CIE 11664-4): lightness L* as `l`, chroma C*ab as `c` and

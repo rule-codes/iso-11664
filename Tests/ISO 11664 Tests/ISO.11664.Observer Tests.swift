@@ -1,4 +1,4 @@
-import ISO_9899_Core
+import ISO_9899
 import Testing
 
 @testable import ISO_11664
@@ -81,14 +81,18 @@ extension `ISO.11664.Observer Tests`.Test.Unit {
                 1.217 * lobe(w, 437.0, 11.8, 36.0) + 0.681 * lobe(w, 459.0, 26.0, 13.8)
             )
         }
-        let midpoints = (2...32).flatMap { count in
-            (0..<count).map { 400 + 300 * (Double($0) + 0.5) / Double(count) }
+        let midpoints: [Double] = (2...32).flatMap { (count: Int) -> [Double] in
+            (0..<count).map { (index: Int) -> Double in
+                let offset: Double = Double(index) + 0.5
+                return 400 + 300 * offset / Double(count)
+            }
         }
-        let whole = (360...830).map(Double.init)
+        let whole: [Double] = (360...830).map(Double.init)
         for wavelength in midpoints + whole {
-            let matching = ISO.`11664`.Observer.analytic.matching(at: wavelength)
-            let expected = reference(wavelength)
-            #expect(matching.x == expected.0 && matching.y == expected.1 && matching.z == expected.2)
+            let matching: ISO.`11664`.Tristimulus = ISO.`11664`.Observer.analytic.matching(at: wavelength)
+            let expected: (Double, Double, Double) = reference(wavelength)
+            let agrees: Bool = matching.x == expected.0 && matching.y == expected.1 && matching.z == expected.2
+            #expect(agrees)
         }
     }
 }
