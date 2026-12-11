@@ -1,6 +1,5 @@
 extension ISO.`11664`.LAB {
-    /// A CIE 1976 lightness L*, 0 through 100.
-    public struct Lightness: Sendable, Hashable {
+    @frozen public struct Lightness: Sendable, Hashable {
         public let value: Double
 
         public init(_ value: Double) throws(Error) {

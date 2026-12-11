@@ -13,7 +13,6 @@ extension `ISO.11664.Observer Tests` {
 
 extension `ISO.11664.Observer Tests`.Test.Unit {
 
-    /// Every wavelength of the standard's range, 360 to 830 nm, at 0.01 nm.
     static let range = (0...47_000).map { 360 + Double($0) / 100 }
 
     @Test
@@ -35,8 +34,6 @@ extension `ISO.11664.Observer Tests`.Test.Unit {
 
     @Test
     func `the sum of each function at 1 nanometre is the integral of its lobes`() {
-        // A lobe w·exp(−½((λ−μ)/σ)²), with σ₁ below the mean and σ₂ above, integrates over the whole line to
-        // w·√(π/2)·(σ₁ + σ₂); the tails outside 360 to 830 nm are below 0.003 of the total.
         let half = (Double.pi / 2).squareRoot()
         let x = half * (1.056 * (37.9 + 31.0) + 0.362 * (16.0 + 26.7) - 0.065 * (20.4 + 26.2))
         let y = half * (0.821 * (46.9 + 40.5) + 0.286 * (16.3 + 31.1))
@@ -67,8 +64,6 @@ extension `ISO.11664.Observer Tests`.Test.Unit {
 
     @Test
     func `the fit is the multi-lobe formula as written in the paper, bit for bit`() {
-        // The formula written out once more, independently of the lobe table, at the midpoints of 2 to 32 equal
-        // parts of 400 to 700 nm and at whole nanometres from 360 to 830.
         func lobe(_ wavelength: Double, _ mean: Double, _ below: Double, _ above: Double) -> Double {
             let t = (wavelength - mean) / (wavelength < mean ? below : above)
             return ISO.`9899`.Math.exp(-0.5 * t * t)

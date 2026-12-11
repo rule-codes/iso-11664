@@ -1,6 +1,5 @@
 extension ISO.`11664`.LAB.Lightness {
-    /// A lightness outside 0 through 100.
-    public struct Error: Swift::Error, Sendable, CustomStringConvertible {
+    @frozen public struct Error: Swift::Error, Sendable, CustomStringConvertible {
         public let value: Double
     }
 }
