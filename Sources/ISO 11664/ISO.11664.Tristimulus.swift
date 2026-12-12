@@ -13,6 +13,7 @@ extension ISO.`11664` {
 }
 
 extension ISO.`11664`.Tristimulus {
+    @inlinable
     public init(
         _ power: some Swift.Sequence<Double>,
         from start: Double,

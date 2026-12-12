@@ -8,6 +8,13 @@ extension ISO.`11664`.LAB.Lightness.Error {
     public static let validRange: ClosedRange<Double> = 0...100
 
     public var description: String {
-        "LAB lightness \(value) is out of valid range \(Self.validRange)"
+        var text = "LAB lightness "
+        text.reserveCapacity(64)
+        value.write(to: &text)
+        text += " is out of valid range "
+        Self.validRange.lowerBound.write(to: &text)
+        text += "..."
+        Self.validRange.upperBound.write(to: &text)
+        return text
     }
 }
