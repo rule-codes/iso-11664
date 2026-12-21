@@ -1,16 +1,37 @@
 # iso-11664
 
-Use this package when you need the CIE 1931 standard colorimetric observer's colour-matching functions x̄, ȳ and z̄ at a wavelength, the CIE tristimulus values X, Y and Z of a sampled spectrum, or a place in the CIE 1976 L*a*b* colour space and its polar form. Start from `` ISO.`11664`.Observer ``, evaluate it with `matching(at:)`, and sum a spectrum with `` ISO.`11664`.Tristimulus.init(_:from:by:observer:) ``. The standard's own table of the observer, at 1 nm from 360 to 830 nm, is not in this package yet: the only evaluation is `` ISO.`11664`.Observer.Evaluation.analytic ``, the multi-lobe fit of Wyman, Sloan and Shirley, "Simple Analytic Approximations to the CIE XYZ Color Matching Functions" (Journal of Computer Graphics Techniques 2(2), 2013), an approximation of the table and not its values. Read tristimulus values as L*a*b* with `` ISO.`11664`.LAB.init(_:white:) ``, and back with `` ISO.`11664`.Tristimulus.init(_:white:) ``; `` ISO.`11664`.LCH `` is the polar form. For converting a colour to sRGB, Oklab or other colour spaces, use rule-codes/color.
+Use this package when you need the CIE 1931 standard colorimetric observer's colour-matching functions x̄, ȳ and z̄ at a wavelength, the CIE tristimulus values X, Y and Z of a sampled spectrum, or a place in the CIE 1976 L*a*b* colour space and its polar form.
 
-## Laws
+Class: standard.
 
-- The table will come as a second case of `Evaluation`; code that names `.analytic` keeps the fit after that. The paper reports the fit's error against the 1931 table; this package repeats no accuracy figure it cannot check against the table.
-- `matching(at:)` takes nanometres in air and returns x̄, ȳ and z̄ as the `x`, `y` and `z` of a `Tristimulus`: the values of a monochromatic stimulus of unit radiant power.
-- The analytic fit is a sum of lobes `w · exp(−½ ((λ − μ) / σ)²)`, with one σ below the mean and another above: three lobes for x̄ (the third with a negative weight) and two each for ȳ and z̄, with the paper's constants to the digits it prints.
-- The fit is defined at every wavelength. Outside 360 to 830 nm its values are its own tails, not the standard's.
-- Over 360 to 830 nm the fit is never negative, ȳ peaks between 553 and 556 nm at 1 within 0.005, and summed at 1 nm each function comes to the integral of its lobes, w · √(π/2) · (σ₁ + σ₂) per lobe, about 106.9 for ȳ.
-- `Tristimulus.init(_:from:by:observer:)` is the standard's summation with k = 1: X = Σ φ(λᵢ) x̄(λᵢ) Δλ, and Y and Z alike, with sample i at `start + i · interval` and Δλ the interval. It is linear in the power, and no power gives zero. Normalising by k, for example to Y = 100 for the illuminant, is the caller's.
-- Tristimulus values carry no white point. What white they are relative to is the caller's to know.
-- `` ISO.`11664`.LAB.init(_:white:) `` is the standard's L* = 116 f(Y/Yn) − 16, a* = 500 (f(X/Xn) − f(Y/Yn)) and b* = 200 (f(Y/Yn) − f(Z/Zn)), with f the cube root above ε = 216/24389 and (κt + 16)/116, κ = 24389/27, at or below it: the exact forms of the printed 0.008856 and 903.3. `` ISO.`11664`.Tristimulus.init(_:white:) `` is its inverse. Which white is the caller's.
-- `` ISO.`11664`.LAB `` clamps lightness to 0 through 100; a NaN lightness becomes 0. The `a` and `b` axes are not bounded. `` ISO.`11664`.LAB.Lightness.init(_:) `` throws outside that range instead.
-- `` ISO.`11664`.LCH `` raises a negative chroma to 0 and wraps the hue into 0 up to 360 degrees. Its chroma is √(a*² + b*²) and its hue atan2(b*, a*) in degrees.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/iso-11664", branch: "main")`
+- `.product(name: "ISO 11664", package: "iso-11664")`
+
+## Products
+
+- `ISO 11664` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### ISO_11664
+
+- `ISO.11664` (enum)
+- `ISO.11664.LAB` (struct)
+- `ISO.11664.LAB.Lightness` (struct)
+- `ISO.11664.LAB.Lightness.Error` (struct)
+- `ISO.11664.LCH` (struct)
+- `ISO.11664.Observer` (struct)
+- `ISO.11664.Observer.Evaluation` (enum)
+- `ISO.11664.Tristimulus` (struct)
