@@ -49,6 +49,11 @@ extension `ISO.11664.LAB Tests`.Test.Unit {
     }
 
     @Test
+    func `a Lightness gives the same color as its value`() throws {
+        #expect(LAB(l: try LAB.Lightness(50), a: 20, b: -30) == LAB(l: 50, a: 20, b: -30))
+    }
+
+    @Test
     func `LAB to LCH`() {
         let lch = LCH(LAB(l: 50, a: 25, b: 25))
         #expect(abs(lch.l - 50) < 0.01)
