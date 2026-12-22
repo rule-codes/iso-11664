@@ -1,5 +1,5 @@
 extension ISO.`11664` {
-    @frozen public struct Observer: Sendable, Hashable {
+    @frozen public struct Observer: Hashable {
         public var evaluation: Evaluation
 
         public init(evaluation: Evaluation) {

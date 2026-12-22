@@ -1,5 +1,5 @@
 extension ISO.`11664`.LAB {
-    @frozen public struct Lightness: Sendable, Hashable {
+    @frozen public struct Lightness: Hashable {
         public let value: Double
 
         public init(_ value: Double) throws(Error) {

@@ -1,5 +1,5 @@
 extension ISO.`11664` {
-    @frozen public struct LAB: Sendable, Hashable {
+    @frozen public struct LAB: Hashable {
         public var l: Double
         public var a: Double
         public var b: Double

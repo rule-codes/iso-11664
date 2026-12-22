@@ -1,5 +1,5 @@
 extension ISO.`11664` {
-    @frozen public struct Tristimulus: Sendable, Hashable {
+    @frozen public struct Tristimulus: Hashable {
         public var x: Double
         public var y: Double
         public var z: Double

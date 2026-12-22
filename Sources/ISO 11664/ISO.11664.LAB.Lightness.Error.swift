@@ -1,5 +1,5 @@
 extension ISO.`11664`.LAB.Lightness {
-    @frozen public struct Error: Swift::Error, Sendable, CustomStringConvertible {
+    @frozen public struct Error: Swift::Error, CustomStringConvertible {
         public let value: Double
     }
 }
@@ -18,3 +18,6 @@ extension ISO.`11664`.LAB.Lightness.Error {
         return text
     }
 }
+
+extension ISO.`11664`.LAB.Lightness.Error: Swift.Equatable {}
+extension ISO.`11664`.LAB.Lightness.Error: Swift.Hashable {}

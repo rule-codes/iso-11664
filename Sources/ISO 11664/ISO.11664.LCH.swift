@@ -1,7 +1,7 @@
 import ISO_9899
 
 extension ISO.`11664` {
-    @frozen public struct LCH: Sendable, Hashable {
+    @frozen public struct LCH: Hashable {
         public var l: Double
         public var c: Double
         public var h: Double
