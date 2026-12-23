@@ -1,18 +1,18 @@
 import ISO_11664
 import Testing
 
-enum `ISO.11664.LAB Tests` {}
+enum `ISO.11664.4.LAB Tests` {}
 
-extension `ISO.11664.LAB Tests` {
+extension `ISO.11664.4.LAB Tests` {
     @Suite struct Test {
         @Suite struct Unit {}
     }
 }
 
-extension `ISO.11664.LAB Tests`.Test.Unit {
-    typealias LAB = ISO.`11664`.LAB
-    typealias LCH = ISO.`11664`.LCH
-    typealias Tristimulus = ISO.`11664`.Tristimulus
+extension `ISO.11664.4.LAB Tests`.Test.Unit {
+    typealias LAB = ISO.`11664`.`4`.LAB
+    typealias LCH = ISO.`11664`.`4`.LCH
+    typealias Tristimulus = ISO.`11664`.`3`.Tristimulus
 
     static let d50 = Tristimulus(x: 0.96422, y: 1.0, z: 0.82521)
 

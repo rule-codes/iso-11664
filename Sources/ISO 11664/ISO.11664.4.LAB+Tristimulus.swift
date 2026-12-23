@@ -1,7 +1,7 @@
 import ISO_9899
 
-extension ISO.`11664`.LAB {
-    public init(_ tristimulus: ISO.`11664`.Tristimulus, white: ISO.`11664`.Tristimulus) {
+extension ISO.`11664`.`4`.LAB {
+    public init(_ tristimulus: ISO.`11664`.`3`.Tristimulus, white: ISO.`11664`.`3`.Tristimulus) {
         func f(_ t: Double) -> Double {
             guard t > Self.epsilon else {
                 return (Self.kappa * t + 16.0) / 116.0
@@ -15,10 +15,10 @@ extension ISO.`11664`.LAB {
     }
 }
 
-extension ISO.`11664`.Tristimulus {
-    public init(_ lab: ISO.`11664`.LAB, white: ISO.`11664`.Tristimulus) {
-        let epsilon = ISO.`11664`.LAB.epsilon
-        let kappa = ISO.`11664`.LAB.kappa
+extension ISO.`11664`.`3`.Tristimulus {
+    public init(_ lab: ISO.`11664`.`4`.LAB, white: ISO.`11664`.`3`.Tristimulus) {
+        let epsilon = ISO.`11664`.`4`.LAB.epsilon
+        let kappa = ISO.`11664`.`4`.LAB.kappa
 
         let fy = (lab.l + 16.0) / 116.0
         let fx = lab.a / 500.0 + fy
@@ -35,7 +35,7 @@ extension ISO.`11664`.Tristimulus {
     }
 }
 
-extension ISO.`11664`.LAB {
+extension ISO.`11664`.`4`.LAB {
     static let epsilon: Double = 216.0 / 24389.0
 
     static let kappa: Double = 24389.0 / 27.0

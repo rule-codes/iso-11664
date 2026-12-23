@@ -1,6 +1,6 @@
 import ISO_9899
 
-extension ISO.`11664`.Observer {
+extension ISO.`11664`.`1`.Observer {
     struct Lobe: Sendable {
         let weight: Double
         let mean: Double
@@ -9,14 +9,14 @@ extension ISO.`11664`.Observer {
     }
 }
 
-extension ISO.`11664`.Observer.Lobe {
+extension ISO.`11664`.`1`.Observer.Lobe {
     func callAsFunction(_ nanometres: Double) -> Double {
         let t = (nanometres - mean) / (nanometres < mean ? below : above)
         return weight * ISO.`9899`.Math.exp(-0.5 * t * t)
     }
 }
 
-extension ISO.`11664`.Observer.Lobe {
+extension ISO.`11664`.`1`.Observer.Lobe {
     static let x = (
         Self(weight: 1.056, mean: 599.8, below: 37.9, above: 31.0),
         Self(weight: 0.362, mean: 442.0, below: 16.0, above: 26.7),

@@ -1,10 +1,10 @@
-extension ISO.`11664`.LAB.Lightness {
+extension ISO.`11664`.`4`.LAB.Lightness {
     @frozen public struct Error: Swift::Error, CustomStringConvertible {
         public let value: Double
     }
 }
 
-extension ISO.`11664`.LAB.Lightness.Error {
+extension ISO.`11664`.`4`.LAB.Lightness.Error {
     public static let validRange: ClosedRange<Double> = 0...100
 
     public var description: String {
@@ -19,5 +19,5 @@ extension ISO.`11664`.LAB.Lightness.Error {
     }
 }
 
-extension ISO.`11664`.LAB.Lightness.Error: Swift.Equatable {}
-extension ISO.`11664`.LAB.Lightness.Error: Swift.Hashable {}
+extension ISO.`11664`.`4`.LAB.Lightness.Error: Swift.Equatable {}
+extension ISO.`11664`.`4`.LAB.Lightness.Error: Swift.Hashable {}

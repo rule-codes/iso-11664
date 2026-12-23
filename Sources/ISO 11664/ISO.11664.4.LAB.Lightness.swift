@@ -1,4 +1,4 @@
-extension ISO.`11664`.LAB {
+extension ISO.`11664`.`4`.LAB {
     @frozen public struct Lightness: Hashable {
         public let value: Double
 
