@@ -1,6 +1,6 @@
 # iso-11664
 
-Use this package when you need the CIE 1931 standard colorimetric observer's colour-matching functions x̄, ȳ and z̄ at a wavelength, the CIE tristimulus values X, Y and Z of a sampled spectrum, or a place in the CIE 1976 L*a*b* colour space and its polar form.
+Use this package when you write a Swift package for a part of ISO/CIE 11664, on colorimetry, and need the shared namespace to put it in.
 
 Class: standard.
 

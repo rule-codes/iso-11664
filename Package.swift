@@ -15,23 +15,18 @@ let package = Package(
         .library(name: "ISO 11664", targets: ["ISO 11664"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/iso", branch: "main"),
-        .package(url: "https://github.com/rule-codes/iso-9899", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso", branch: "main")
     ],
     targets: [
         .target(
             name: "ISO 11664",
             dependencies: [
-                .product(name: "ISO", package: "iso"),
-                .product(name: "ISO 9899", package: "iso-9899"),
+                .product(name: "ISO", package: "iso")
             ]
         ),
         .testTarget(
             name: "ISO 11664 Tests",
-            dependencies: [
-                .target(name: "ISO 11664"),
-                .product(name: "ISO 9899", package: "iso-9899"),
-            ]
+            dependencies: [.target(name: "ISO 11664")]
         ),
     ],
     swiftLanguageModes: [.v6]
