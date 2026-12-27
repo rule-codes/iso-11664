@@ -1,5 +1,7 @@
 # iso-11664
 
+An independent implementation of ISO 11664. Not affiliated with, endorsed by or certified by ISO.
+
 Use this package when you need the CIE 1931 standard colorimetric observer's colour-matching functions x̄, ȳ and z̄ at a wavelength, the CIE tristimulus values X, Y and Z of a sampled spectrum, or a place in the CIE 1976 L*a*b* colour space and its polar form.
 
 Class: standard.
